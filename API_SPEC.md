@@ -112,6 +112,7 @@ Body 格式為 `x-www-form-urlencoded`。
 {
   "token_type": "Bearer",
   "expires_in": 3599,
+  "ext_expires_in": 3599,
   "access_token": "<access_token>"
 }
 
@@ -128,8 +129,19 @@ Body 格式為 `x-www-form-urlencoded`。
 ```jsonc
 // → Client：未帶 Authorization header（Postman: Auth type = No Auth）
 // GET https://dev-aocc-ai-agent-master.azurewebsites.net/
-
+{
+    "error": "invalid_client",
+    "error_description": "AADSTS7000216: 'client_assertion', 'client_secret' or 'request' is required for the 'client_credentials' grant type. Trace ID: fa8430c5-0e1d-4db4-8cac-04182b791a00 Correlation ID: 09fccf69-29bc-4649-ac1b-6cf3be9689e8 Timestamp: 2026-12-30 10:37:36Z",
+    "error_codes": [
+        7000216
+    ],
+    "timestamp": "2026-12-30 10:37:36Z",
+    "trace_id": "fa8430c5-0e1d-4db4-8cac-04182b791a00",
+    "correlation_id": "09fccf69-29bc-4649-ac1b-6cf3be9689e8",
+    "error_uri": "https://login.microsoftonline.com/error?code=7000216"
+}
 // ← Web App：401 Unauthorized
+// 處理方式：依 A.1 向 Entra ID 取得新的 Access Token
 ```
 
 ### C.3 失敗：Token 無效或已過期 (401 Unauthorized)
@@ -138,7 +150,17 @@ Body 格式為 `x-www-form-urlencoded`。
 // → Client：帶了錯誤或已過期的 Token（Token 約 1 小時過期）
 // GET https://dev-aocc-ai-agent-master.azurewebsites.net/
 // Authorization: Bearer <invalid_or_expired_access_token>
-
+{
+    "error": "invalid_client",
+    "error_description": "AADSTS7000215: Invalid client secret provided. Ensure the secret being sent in the request is the client secret value, not the client secret ID, for a secret added to app 'b8927506-e4f5-4b3e-a0af-ffa6971763fe'. Trace ID: ceaef444-6aec-45fa-bb77-c6d790801200 Correlation ID: 05619b36-642a-40f6-92e5-5ba8e8bad690 Timestamp: 2026-12-30 10:38:22Z",
+    "error_codes": [
+        7000215
+    ],
+    "timestamp": "2026-12-30 10:38:22Z",
+    "trace_id": "ceaef444-6aec-45fa-bb77-c6d790801200",
+    "correlation_id": "05619b36-642a-40f6-92e5-5ba8e8bad690",
+    "error_uri": "https://login.microsoftonline.com/error?code=7000215"
+}
 // ← Web App：401 Unauthorized
 // 處理方式：重新依 A.1 向 Entra ID 取得新的 Access Token
 ```
